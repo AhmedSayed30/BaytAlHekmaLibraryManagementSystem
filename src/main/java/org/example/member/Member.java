@@ -10,6 +10,9 @@ public abstract class Member {
     static private int countOfMember = 0;
 
     Member(String name, int borrowingLimit, MemberTypes types){
+        if(name.isBlank()){
+            throw new IllegalArgumentException("");
+        }
         this.name = name;
         this.borrowingLimit = borrowingLimit;
         this.types = types;
@@ -39,7 +42,9 @@ public abstract class Member {
         }
     }
 
-    abstract public String getExtraDetail();
+    public String getExtraDetail(){
+        return "";
+    }
 
     public String getSummary(){
         return types.getDescription() + " Name: " + name + " Id: " + membershipId + " " +

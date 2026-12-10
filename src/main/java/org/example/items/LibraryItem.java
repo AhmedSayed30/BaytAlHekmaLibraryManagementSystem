@@ -33,10 +33,15 @@ abstract public class LibraryItem {
     }
 
     public boolean borrowBy(int memberId) {
-        if (memberId == 0) {
+        if (memberId <= 0){
+            System.out.println("invalid id");
+            return false;
+        }
+        if (this.memberId == 0) {
             this.memberId = memberId;
             return true;
         } else {
+            System.out.println("item not available");
             return false;
         }
     }
@@ -56,7 +61,19 @@ abstract public class LibraryItem {
         return type.getDescription() + " ID: " + id + " Title: " + title + " " + getExtraDetail() + " Is Available: " + isAvailable() + " borrower Id: " + memberId;
     }
 
-    public abstract String getExtraDetail();
+    public String getTitle() {
+        return title;
+    }
+
+    public ItemsType getType() {
+        return type;
+    }
+
+    public static int getCountItems() {
+        return countItems;
+    }
+
+    abstract public String getExtraDetail();
 
 }
 

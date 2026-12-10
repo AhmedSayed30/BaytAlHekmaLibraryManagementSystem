@@ -8,6 +8,9 @@ public class DVD extends LibraryItem{
         this.duration = duration;
     }
 
+    public int getDuration() {
+        return duration;
+    }
 
     public double calculateLateFee(int daysLate){
         return daysLate * 1;

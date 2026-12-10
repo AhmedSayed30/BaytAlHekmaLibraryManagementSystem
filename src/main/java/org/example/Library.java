@@ -23,6 +23,7 @@ public class Library {
             return false;
         }else {
             this.items[countOfItem]  = item;
+            System.out.println(this.items[countOfItem].getSummary());
             countOfItem++;
             return true;
         }
@@ -34,6 +35,7 @@ public class Library {
             return false;
         }else {
             this.members[countOfMember]  = member;
+            System.out.println(this.members[countOfMember].getSummary());
             countOfMember++;
             return true;
         }
@@ -41,6 +43,9 @@ public class Library {
 
     public LibraryItem findItem(int id){
         for (LibraryItem item : items){
+            if (item == null){
+                return null;
+            }
             if (item.getId() == id){
                 return item;
             }
@@ -50,6 +55,9 @@ public class Library {
 
     public Member findMember(int id){
         for (Member member : members){
+            if (member == null){
+                return null;
+            }
             if (member.getMembershipId() == id){
                 return member;
             }
@@ -69,14 +77,20 @@ public class Library {
             return false;
         }
         if (member.canBorrow() && item.isAvailable()){
-            item.borrowBy(memberId);
-            member.addBorrowed();
-            return true;
+            boolean state = item.borrowBy(memberId);
+            if (state) {
+                member.addBorrowed();
+                System.out.println("success operation");
+                return true;
+            }else {
+                System.out.println("fail operation");
+                return false;
+            }
         }else if (!member.canBorrow()){
-            System.out.println("Out of Boundaries");
+            System.out.println("Out of Limit");
             return false;
         }else {
-            System.out.println("Out of Boundaries");
+            System.out.println("item not available");
             return false;
         }
     }
@@ -101,9 +115,14 @@ public class Library {
             return -1;
         }
 
-        item.returnBy(memberId);
-        member.removeBorrowed();
-        return item.calculateLateFee(daysLate);
+        boolean state = item.returnBy(memberId);
+        if (state) {
+            member.removeBorrowed();
+            return item.calculateLateFee(daysLate);
+        }else {
+            return -1;
+        }
+
     }
 
     public void displayItems(){

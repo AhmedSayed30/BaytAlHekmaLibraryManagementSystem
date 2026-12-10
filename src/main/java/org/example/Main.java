@@ -56,18 +56,38 @@ public class Main {
     private void returnItem() {
         System.out.print("Enter your member Id : ");
         int memberId = in.nextInt();
+        if (memberId <= 0){
+            System.out.println("invalid id");
+            return;
+        }
         System.out.print("Enter item Id : ");
         int itemId = in.nextInt();
+        if (itemId <= 0){
+            System.out.println("invalid id");
+            return;
+        }
         System.out.print("Enter days late : ");
         int daysLate = in.nextInt();
+        if (daysLate < 0){
+            System.out.println("invalid number");
+            return;
+        }
          library.returnItem(memberId,itemId,daysLate);
     }
 
     private void borrowItem() {
         System.out.print("Enter your member Id : ");
          int memberId = in.nextInt();
+        if (memberId <= 0){
+            System.out.println("invalid id");
+            return;
+        }
         System.out.print("Enter item Id : ");
         int itemId = in.nextInt();
+        if (itemId <= 0){
+            System.out.println("invalid id");
+            return;
+        }
 
          library.borrowItem(memberId,itemId);
     }
@@ -95,17 +115,33 @@ public class Main {
                 case 1 -> {
                     System.out.print("Enter name: ");
                     String name = in.nextLine();
+                    if (name.isBlank()){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     System.out.print("Enter department: ");
                     String department = in.nextLine();
+                    if (department.isBlank()){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     library.registerMember(new Teacher(name,department));
                     option = 0;
                 }
                 case 2 -> {
                     System.out.print("Enter name: ");
                     String name = in.nextLine();
+                    if (name.isBlank()){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     System.out.print("Enter grade: ");
                     int grade = in.nextInt();
                     in.nextLine();
+                    if (grade < 0 || grade > 12){
+                        System.out.println("invalid grade");
+                        break;
+                    }
                     library.registerMember(new Student(name,grade));
                     option = 0;
                 }
@@ -129,26 +165,50 @@ public class Main {
                 case 1 -> {
                     System.out.print("Enter title: ");
                     String title = in.nextLine();
+                    if (title.isBlank()){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     System.out.print("Enter author: ");
                     String author = in.nextLine();
+                    if (author.isBlank()){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     library.addItem(new Book(title,author));
                     option = 0;
                 }
                 case 2 -> {
                     System.out.print("Enter title: ");
                     String title = in.nextLine();
+                    if (title.isBlank()){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     System.out.print("Enter duration: ");
                     int duration = in.nextInt();
                     in.nextLine();
+                    if (duration <= 0){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     library.addItem(new DVD(title,duration));
                     option = 0;
                 }
                 case 3 -> {
                     System.out.print("Enter title: ");
                     String title = in.nextLine();
+                    if (title.isBlank()){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     System.out.print("Enter issue number: ");
                     int issueNumber = in.nextInt();
                     in.nextLine();
+                    if (issueNumber <= 0){
+                        System.out.println("invalid input");
+                        break;
+                    }
                     library.addItem(new Magazine(title,issueNumber));
                     option = 0;
                 }

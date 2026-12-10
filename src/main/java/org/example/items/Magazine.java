@@ -8,6 +8,9 @@ public class Magazine extends LibraryItem{
         this.issueNumber = issueNumber;
     }
 
+    public int getIssueNumber() {
+        return issueNumber;
+    }
 
     public double calculateLateFee(int daysLate){
         return daysLate * .25;

@@ -8,6 +8,9 @@ public class Book extends LibraryItem{
         this.author = author;
     }
 
+    public String getAuthor() {
+        return author;
+    }
 
     public double calculateLateFee(int daysLate){
         return daysLate * .50;
