@@ -21,9 +21,7 @@ public class Main {
         do {
             showMenu();
             System.out.print("Choose Option : ");
-            option = in.nextInt();
-            in.nextLine();
-
+            option = readInt();
             switch (option){
                 case 1 ->{
                     addItem();
@@ -43,9 +41,6 @@ public class Main {
                 case 6 ->{
                     returnItem();
                 }
-                case 0 ->{
-                    option = 0;
-                }
                 default -> {
                     System.out.println("Invalid option");
                 }
@@ -55,35 +50,38 @@ public class Main {
 
     private void returnItem() {
         System.out.print("Enter your member Id : ");
-        int memberId = in.nextInt();
+        int memberId = readInt();
         if (memberId <= 0){
             System.out.println("invalid id");
             return;
         }
         System.out.print("Enter item Id : ");
-        int itemId = in.nextInt();
+        int itemId = readInt();
         if (itemId <= 0){
             System.out.println("invalid id");
             return;
         }
         System.out.print("Enter days late : ");
-        int daysLate = in.nextInt();
+        int daysLate = readInt();
         if (daysLate < 0){
             System.out.println("invalid number");
             return;
         }
-         library.returnItem(memberId,itemId,daysLate);
+         double fee =library.returnItem(memberId,itemId,daysLate);
+        if (fee != -1){
+            System.out.println("late fee: " + fee);
+        }
     }
 
     private void borrowItem() {
         System.out.print("Enter your member Id : ");
-         int memberId = in.nextInt();
+         int memberId = readInt();
         if (memberId <= 0){
             System.out.println("invalid id");
             return;
         }
         System.out.print("Enter item Id : ");
-        int itemId = in.nextInt();
+        int itemId = readInt();
         if (itemId <= 0){
             System.out.println("invalid id");
             return;
@@ -108,11 +106,16 @@ public class Main {
             System.out.println("2. Student");
 
             System.out.print("Choose Option : ");
-            option = in.nextInt();
-            in.nextLine();
+            option = readInt();
 
             switch (option){
                 case 1 -> {
+                    System.out.print("Enter Id");
+                    int id = readInt();
+                    if (library.isMemberIdExists(id)){
+                        System.out.println("ID is exist");
+                        break;
+                    }
                     System.out.print("Enter name: ");
                     String name = in.nextLine();
                     if (name.isBlank()){
@@ -125,10 +128,17 @@ public class Main {
                         System.out.println("invalid input");
                         break;
                     }
-                    library.registerMember(new Teacher(name,department));
+
+                    library.registerMember(new Teacher(name,id,department));
                     option = 0;
                 }
                 case 2 -> {
+                    System.out.print("Enter Id");
+                    int id = readInt();
+                    if (library.isMemberIdExists(id)){
+                        System.out.println("ID is exist");
+                        break;
+                    }
                     System.out.print("Enter name: ");
                     String name = in.nextLine();
                     if (name.isBlank()){
@@ -136,13 +146,12 @@ public class Main {
                         break;
                     }
                     System.out.print("Enter grade: ");
-                    int grade = in.nextInt();
-                    in.nextLine();
-                    if (grade < 0 || grade > 12){
+                    int grade = readInt();
+                    if (grade <= 0 || grade > 12){
                         System.out.println("invalid grade");
                         break;
                     }
-                    library.registerMember(new Student(name,grade));
+                    library.registerMember(new Student(name,id,grade));
                     option = 0;
                 }
                 default -> {
@@ -158,8 +167,7 @@ public class Main {
          do {
              chooseItem();
              System.out.print("Choose Option : ");
-             option = in.nextInt();
-             in.nextLine();
+             option = readInt();
 
              switch (option){
                 case 1 -> {
@@ -186,8 +194,7 @@ public class Main {
                         break;
                     }
                     System.out.print("Enter duration: ");
-                    int duration = in.nextInt();
-                    in.nextLine();
+                    int duration = readInt();
                     if (duration <= 0){
                         System.out.println("invalid input");
                         break;
@@ -203,8 +210,7 @@ public class Main {
                         break;
                     }
                     System.out.print("Enter issue number: ");
-                    int issueNumber = in.nextInt();
-                    in.nextLine();
+                    int issueNumber = readInt();
                     if (issueNumber <= 0){
                         System.out.println("invalid input");
                         break;
@@ -233,5 +239,16 @@ public class Main {
         System.out.println("5. Borrow item");
         System.out.println("6. Return item");
         System.out.println("0. Exit");
+    }
+    private int readInt() {
+        while (true) {
+            String input = in.nextLine();
+
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException ex) {
+                System.out.print("Please enter a valid number: ");
+            }
+        }
     }
 }

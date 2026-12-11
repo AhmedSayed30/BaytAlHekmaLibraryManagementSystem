@@ -9,7 +9,7 @@ public abstract class Member {
 
     static private int countOfMember = 0;
 
-    Member(String name, int borrowingLimit, MemberTypes types){
+    Member(String name, int id,int borrowingLimit, MemberTypes types){
         if(name.isBlank()){
             throw new IllegalArgumentException("");
         }
@@ -18,7 +18,7 @@ public abstract class Member {
         this.types = types;
         numOfItemsHeld = 0;
 
-        membershipId = countOfMember + 1;
+        membershipId = id;
         countOfMember++;
     }
 

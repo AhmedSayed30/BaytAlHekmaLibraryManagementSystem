@@ -29,6 +29,17 @@ public class Library {
         }
     }
 
+    public boolean isMemberIdExists(int id){
+        for (Member member : members){
+            if(member == null){
+                return false;
+            }else if(member.getMembershipId() == id){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean registerMember(Member member){
         if (this.members.length <= countOfMember ){
             System.out.println("Out of Boundaries");

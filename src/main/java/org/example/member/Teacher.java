@@ -2,8 +2,8 @@ package org.example.member;
 
 public class Teacher  extends Member{
     private String department;
-    public Teacher(String name, String department) {
-        super(name, 5, MemberTypes.TEACHER);
+    public Teacher(String name, int id,String department) {
+        super(name, id,5, MemberTypes.TEACHER);
         this.department = department;
     }
 
