@@ -112,6 +112,10 @@ public class Main {
                 case 1 -> {
                     System.out.print("Enter Id");
                     int id = readInt();
+                    if (id <=0){
+                        System.out.println("invalid Id");
+                        break;
+                    }
                     if (library.isMemberIdExists(id)){
                         System.out.println("ID is exist");
                         break;
@@ -135,6 +139,10 @@ public class Main {
                 case 2 -> {
                     System.out.print("Enter Id");
                     int id = readInt();
+                    if (id <=0){
+                        System.out.println("invalid Id");
+                        break;
+                    }
                     if (library.isMemberIdExists(id)){
                         System.out.println("ID is exist");
                         break;
